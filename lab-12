@@ -1,0 +1,65 @@
+using System;
+using System.Text;
+using System.Windows.Forms;
+
+namespace LabWork12
+{
+    public partial class Form1 : Form
+    {
+        public Form1()
+        {
+            InitializeComponent();
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            // 1. Створюємо двовимірний масив (матрицю) розміром 3 рядки на 4 стовпці
+            int[,] a = new int[3, 4];
+
+            // 2. Ініціалізуємо генератор випадкових чисел
+            Random rand = new Random();
+
+            // 3. Задаємо кількість рядків і стовпців для DataGridView
+            dataGridView1.RowCount = 3;
+            dataGridView1.ColumnCount = 4;
+
+            // 4. Заповнюємо масив випадковими числами та виводимо їх у таблицю DataGridView
+            for (int i = 0; i < 3; i++)
+            {
+                for (int j = 0; j < 4; j++)
+                {
+                    // Генеруємо випадкове число від -10 до 10
+                    a[i, j] = rand.Next(-10, 11); 
+
+                    // Виводимо значення в комірку таблиці (перетворюючи на рядок)
+                    dataGridView1.Rows[i].Cells[j].Value = a[i, j].ToString();
+                }
+            }
+
+            // 5. Пошук максимального елемента в масиві
+            // Припускаємо, що перший елемент [0,0] є максимальним
+            int max = a[0, 0];
+            int maxRow = 0; // Змінна для збереження індексу рядка
+            int maxCol = 0; // Змінна для збереження індексу стовпця
+
+            for (int i = 0; i < 3; i++)
+            {
+                for (int j = 0; j < 4; j++)
+                {
+                    // Якщо поточний елемент більший за наш поточний максимум
+                    if (a[i, j] > max)
+                    {
+                        max = a[i, j]; // Оновлюємо максимальне значення
+                        maxRow = i;    // Запам'ятовуємо рядок
+                        maxCol = j;    // Запам'ятовуємо стовпець
+                    }
+                }
+            }
+
+            // 6. Виведення результату у мітку label1
+            // Додаємо +1 до індексів, щоб для користувача рахунок йшов з 1, а не з 0
+            label1.Text = $"Максимальний елемент = {max}\n" +
+                          $"Знаходиться в рядку: {maxRow + 1}, стовпці: {maxCol + 1}";
+        }
+    }
+}
